@@ -9,6 +9,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { useProducts } from "@/hooks/useProducts"
+import { formatDateTime } from "@/lib/utils";
+import { UpdateProduct } from "./UpdateProduct";
 
 
 
@@ -20,7 +22,8 @@ export function ProductsTable() {
       <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Name</TableHead>
+          <TableHead></TableHead>
+          <TableHead className="w-25">Name</TableHead>
           <TableHead>price</TableHead>
           <TableHead>quantity</TableHead>
           <TableHead className="text-right">last updated</TableHead>
@@ -32,7 +35,9 @@ export function ProductsTable() {
             <TableCell className="font-medium">{product.name}</TableCell>
             <TableCell>{product.price}</TableCell>
             <TableCell>{product.quantity}</TableCell>
-            <TableCell className="text-right">{product.updatedAt}</TableCell>
+            <TableCell className="text-right">{formatDateTime(product.updatedAt).dateTime}</TableCell>
+          <TableCell className="flex items-center gap-3"></TableCell>
+          <UpdateProduct currentProduct={product}/>
           </TableRow>
         ))}
       </TableBody>

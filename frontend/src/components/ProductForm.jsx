@@ -13,6 +13,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createProduct } from "@/services/apiProducts";
+
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -38,16 +39,17 @@ export function ProductForm() {
         price: Number(price),
         quantity: Number(quantity),
       };
-      setOpen(false);
       // console.log(newProduct);
       const data = await createProduct(newProduct);
       console.log(data);
-      toast.success("Product Created Successfully", {position: "top-right"});
+      toast.success("Product created successfully", {
+        position: "top-right",
+      });
+      setOpen(false);
     } catch (err) {
-      
       console.error(err);
       setError("Failed to Create Product");
-      toast.error("failed to create product",{position: "top-right"});
+      toast.error("Failed to create Product", { position: "top-right" });
     } finally {
       setIsLoading(false);
     }

@@ -10,8 +10,9 @@ import {
 } from "@/components/ui/table";
 import { useProducts } from "@/hooks/useProducts";
 import { formatDateTime } from "@/lib/utils";
-import { UpdateProduct } from "./UpdateProduct";
+// import { UpdateProduct } from "./UpdateProduct";
 import { DeleteProduct } from "./DeleteProduct";
+import { UpdatesProduct } from "./UpdatesProduct";
 
 export function ProductsTable() {
   const { data } = useProducts();
@@ -38,7 +39,8 @@ export function ProductsTable() {
               {formatDateTime(product.updatedAt).dateTime}
             </TableCell>
             <TableCell className="flex items-center justify-end gap-3">
-              <UpdateProduct currentProduct={product} />
+              {/* <UpdateProduct currentProduct={product} /> */}
+              <UpdatesProduct currentproduct={product}/>
               <DeleteProduct product={product} />
             </TableCell>
           </TableRow>

@@ -7,7 +7,7 @@ export default function useCreateProduct() {
     mutate: createProduct,
     isPending,
     isError,
-  } = useMutation({
+  } = useMutation({  
     mutationKey: ["products", "create"],
     mutationFn: ({ product }) => createProductApi(product),
     onSuccess: () => {
